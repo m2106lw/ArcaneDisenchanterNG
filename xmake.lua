@@ -25,8 +25,9 @@ add_rules("plugin.vsxmake.autoupdate")
 set_policy("package.requires_lock", true)
 
 -- require packages
-add_requires("fmt 11.2.0")
+add_requires("fmt 9.1.0")
 add_requires("toml++", "xbyak", "commonlibsse-ng", { configs = { skse_xbyak = true, skyrim_vr = false } })
+add_requireconfs("commonlibsse-ng.spdlog", { version = "1.11.0", configs = { header_only = true, fmt_external = true } })
 
 -- targets
 target("Arcane-Disenchanter-NG")
