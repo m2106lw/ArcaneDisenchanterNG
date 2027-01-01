@@ -1,0 +1,21 @@
+name: Build SKSE Plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+      - name: Update and Build
+        run: |
+          xmake repo --update
+          xmake f -p windows -a x64 --toolchain=msvc -c -y
+          xmake build
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArcaneDisenchanterNG
+          path: build/windows/x64/release/*.dll
+
