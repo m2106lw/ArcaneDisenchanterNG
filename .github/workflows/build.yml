@@ -6,6 +6,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      
+      - name: Checkout CommonLibSSE-NG (1.7.104 support)
+        uses: actions/checkout@v4
+        with:
+          repository: alandtse/CommonLibSSE-NG
+          ref: ng
+          path: lib/commonlibsse-ng
 
       - uses: xmake-io/github-action-setup-xmake@v1
         with:

@@ -23,7 +23,8 @@ public:
                 try {
                     setting->load(table);
                 } catch (const std::exception& e) {
-                    logs::warn(fmt::runtime(e.what()));
+                    //logs::warn(fmt::runtime(e.what()));
+                    logs::warn("{}", e.what());
                 }
             }
         } catch (const toml::parse_error& e) {
@@ -33,7 +34,8 @@ public:
                 << "\':\n"
                 << e.description()
                 << "\n  (" << e.source().begin << ")\n";
-            logs::error(fmt::runtime(ss.str()));
+            //logs::error(fmt::runtime(ss.str()));
+            logs::error("{}", ss.str());
             return false;
         }
         return true;

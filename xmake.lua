@@ -1,50 +1,45 @@
--- set minimum xmake version
-set_xmakever("2.7.8")
+set_xmakever("3.0.0")
 
--- set project
 set_project("Arcane-Disenchanter-NG")
-set_version("1.1.0")
-set_license("MIT")
+set_version("1.1.1")
+set_license("GPL-3.0")
 set_languages("c++23")
 set_optimize("faster")
 set_warnings("allextra", "error")
 
--- set allowed
 set_allowedarchs("windows|x64")
 set_allowedmodes("debug", "releasedbg")
 
--- set defaults
 set_defaultarchs("windows|x64")
 set_defaultmode("releasedbg")
 
--- add rules
 add_rules("mode.debug", "mode.releasedbg")
 add_rules("plugin.vsxmake.autoupdate")
 
--- set policies
 set_policy("package.requires_lock", true)
 
--- require packages
-add_requires("toml++", "xbyak", "commonlibsse-ng", { configs = { skse_xbyak = true, skyrim_vr = false } })
+-- configure local CommonLibSSE-NG before including it
+set_config("skyrim_vr", false)
+set_config("skse_xbyak", true)
+includes("lib/commonlibsse-ng")
 
--- targets
+-- require only remaining external packages
+add_requires("toml++")
+
 target("Arcane-Disenchanter-NG")
-    -- add packages to target
-    add_packages("fmt", "spdlog", "toml++", "xbyak", "commonlibsse-ng")
+    add_deps("commonlibsse-ng")
+    add_packages("toml++")
 
-    -- add commonlibsse-ng plugin
-    add_rules("@commonlibsse-ng/plugin", {
+    add_rules("commonlibsse-ng.plugin", {
         name = "Arcane-Disenchanter-NG",
         author = "digital-apple"
     })
 
-    -- add src files
     add_files("source/**.cpp")
     add_headerfiles("include/**.h", "include/**.hpp")
     add_includedirs("include")
     set_pcxxheader("include/PCH.h")
 
-    -- copy build files to MODS or SKYRIM paths
     after_build(function(target)
         local copy = function(env, ext)
             for _, env in pairs(env:split(";")) do
