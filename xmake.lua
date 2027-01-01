@@ -1,5 +1,13 @@
 -- set minimum xmake version
-set_xmakever("2.7.8")
+set_xmakever("3.0.0")
+
+-- configure CommonLibSSE-NG options before including it
+set_config("skyrim_vr", false)
+set_config("skse_xbyak", true)
+includes("lib/commonlibsse-ng")
+
+-- require only your remaining external packages
+add_requires("toml++")
 
 -- set project
 set_project("Arcane-Disenchanter-NG")
@@ -29,11 +37,11 @@ add_requires("toml++", "xbyak", "commonlibsse-ng", { configs = { skse_xbyak = tr
 
 -- targets
 target("Arcane-Disenchanter-NG")
-    -- add packages to target
-    add_packages("fmt", "spdlog", "toml++", "xbyak", "commonlibsse-ng")
+    add_deps("commonlibsse-ng")
+    add_packages("toml++")
 
-    -- add commonlibsse-ng plugin
-    add_rules("@commonlibsse-ng/plugin", {
+    -- note: rule name no longer has '@' prefix when included locally
+    add_rules("commonlibsse-ng.plugin", {
         name = "Arcane-Disenchanter-NG",
         author = "digital-apple"
     })
