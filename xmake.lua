@@ -25,8 +25,7 @@ add_rules("plugin.vsxmake.autoupdate")
 set_policy("package.requires_lock", true)
 
 -- require packages
-add_requires("fmt 10.2.1")
-add_requires("spdlog 1.14.1", { configs = { fmt_external = true } })
+add_requires("fmt 11.2.0")
 add_requires("toml++", "xbyak", "commonlibsse-ng", { configs = { skse_xbyak = true, skyrim_vr = false } })
 
 -- targets
