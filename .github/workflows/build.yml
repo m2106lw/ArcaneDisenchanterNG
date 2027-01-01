@@ -1,21 +1,32 @@
 name: Build SKSE Plugin
 on: [push, workflow_dispatch]
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: latest
+
       - name: Update and Build
         run: |
           xmake repo --update
-          xmake f -p windows -a x64 --toolchain=msvc -c -y
+          xmake f -p windows -a x64 -m releasedbg --toolchain=msvc -c -y
           xmake build
+
+      - name: Stage Mod Structure
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "dist/SKSE/Plugins" | Out-Null
+          Copy-Item "build/windows/x64/releasedbg/*.dll" "dist/SKSE/Plugins/"
+          Copy-Item "build/windows/x64/releasedbg/*.pdb" "dist/SKSE/Plugins/"
+
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
           name: ArcaneDisenchanterNG
-          path: build/windows/x64/release/*.dll
-
+          path: dist/
+          if-no-files-found: error
