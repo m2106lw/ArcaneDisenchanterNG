@@ -41,7 +41,8 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	InitLogging();
 
 	const auto plugin = SKSE::PluginDeclaration::GetSingleton();
-	logs::info("{} v{} is loading...", plugin->GetName(), plugin->GetVersion());
+	//logs::info("{} v{} is loading...", plugin->GetName(), plugin->GetVersion());
+    SKSE::log::info("{} v{} is loading..."sv, Plugin::NAME, Plugin::VERSION.string());
 
 	SKSE::Init(a_skse);
 
