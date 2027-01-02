@@ -6,12 +6,27 @@ public:
     SystemCallback() = default;
     ~SystemCallback() override = default;
 
+    /*
     void Run(RE::IMessageBoxCallback::Message a_message) override
     {
         const std::int32_t response = static_cast<std::int32_t>(a_message) - 4;
         const auto system = System::GetSingleton();
 
         if (response == 0) {
+            system->RemoveEnchantment(system->GetCurrentEntry());
+        }
+    }
+    */
+    /*
+In your fork's operator()(std::uint8_t a_button) implementation, Skyrim's native MessageBoxData callback adapter usually already subtracts the offset or passes the raw 0-based button index directly (0 for the first button, 1 for the second).
+• Test with a_button == 0 first (as shown above) when clicking the first button in your message box.
+• If clicking the first button does nothing, check what value a_button actually receives (e.g., via SKSE::log::info("Button: {}", a_button);)—if your fork passes the raw game enum value without subtracting 4, you would restore const std::int32_t response = static_cast<std::int32_t>(a_button) - 4;.
+*/
+    void operator()(std::uint8_t a_button) override
+    {
+        const auto system = System::GetSingleton();
+
+        if (a_button == 0) {
             system->RemoveEnchantment(system->GetCurrentEntry());
         }
     }
@@ -38,10 +53,17 @@ void System::ConstructMessageBox()
                     messageBox->buttonText.push_back(sNoText->GetString());
                 }
 
-                messageBox->unk38 = 10;
-                messageBox->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new SystemCallback() };
-                messageBox->unk4C = 4;
-                messageBox->QueueMessage();
+                // messageBox->unk38 = 10;
+                // messageBox->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new SystemCallback() };
+                // messageBox->unk4C = 4;
+                // messageBox->QueueMessage();
+                messageBox->warningType = static_cast<RE::WARNING_TYPES>(10);
+                messageBox->callback = RE::make_smart<SystemCallback>();
+                messageBox->buttonPressOffset = 4;
+                //messageBox->QueueMessage();
+                if (auto* uiQueue = RE::UIMessageQueue::GetSingleton()) {
+                    uiQueue->AddMessage(RE::MessageBoxMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kShow, messageBox);
+                }
             }
         }
     }
