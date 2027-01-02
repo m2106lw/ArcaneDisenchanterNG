@@ -57,7 +57,8 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	const auto plugin = SKSE::PluginDeclaration::GetSingleton();
 	logs::info("{} v{} is loading...", plugin->GetName(), plugin->GetVersion().string());
 
-	SKSE::Init(a_skse);
+	//SKSE::Init(a_skse);
+    SKSE::Init(a_skse, { .trampoline = true, .trampolineSize = 96 }); // Or round up to 32 or 64
 
 	if (Settings::load_config("Data/SKSE/Plugins/Arcane-Disenchanter-NG.toml"s)) {
 		logs::info("Loading configuration file.");

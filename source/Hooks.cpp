@@ -41,7 +41,7 @@ namespace Addresses
             patch.ready();
 
             auto& trampoline = SKSE::GetTrampoline();
-            SKSE::AllocTrampoline(45);
+            //SKSE::AllocTrampoline(45);
             trampoline.write_branch<5>(target.address(), trampoline.allocate(patch));
 
             REL::safe_fill(target.address() + 0x5, REL::NOP, 0x30);
@@ -101,7 +101,7 @@ namespace Addresses
             patch.ready();
 
             auto& trampoline = SKSE::GetTrampoline();
-            SKSE::AllocTrampoline(46);
+            //SKSE::AllocTrampoline(46);
             trampoline.write_branch<5>(target.address(), trampoline.allocate(patch));
 
             REL::safe_fill(target.address() + 0x5, REL::NOP, 0x19);
