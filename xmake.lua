@@ -19,7 +19,10 @@ add_rules("plugin.vsxmake.autoupdate")
 set_policy("package.requires_lock", true)
 
 -- configure local CommonLibSSE-NG before including it
-set_config("skyrim_vr", false)
+-- set_config("skyrim_vr", false)
+-- set_config("skse_xbyak", true)
+-- includes("lib/commonlibsse-ng")
+set_config("skyrim_vr", true)
 set_config("skse_xbyak", true)
 includes("lib/commonlibsse-ng")
 
