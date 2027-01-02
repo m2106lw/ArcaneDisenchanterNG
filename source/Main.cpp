@@ -24,11 +24,24 @@ void InitLogging()
 	spdlog::set_pattern("[%^%L%$] %v");
 }
 
+// void InitMessaging()
+// {
+	// logs::trace("Initializing messaging listener.");
+	// const auto interface = SKSE::GetMessagingInterface();
+	// if (!interface->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
+		// if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
+			// Addresses::Hook();
+		// }
+		// })) {
+		// stl::report_and_fail("Failed to initialize message listener.");
+	// }
+// }
+
 void InitMessaging()
 {
 	logs::trace("Initializing messaging listener.");
-	const auto interface = SKSE::GetMessagingInterface();
-	if (!interface->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
+	const auto messaging = SKSE::GetMessagingInterface();
+	if (!messaging->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
 		if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
 			Addresses::Hook();
 		}
