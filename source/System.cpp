@@ -43,7 +43,10 @@ void System::ConstructMessageBox()
                 messageBox->warningType = static_cast<RE::WARNING_TYPES>(10);
                 messageBox->callback = RE::make_smart<SystemCallback>();
                 messageBox->buttonPressOffset = 4;
-                messageBox->QueueMessage();
+                //messageBox->QueueMessage();
+                if (auto* uiQueue = RE::UIMessageQueue::GetSingleton()) {
+                    uiQueue->AddMessage(RE::MessageBoxMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kShow, messageBox);
+                }
             }
         }
     }
