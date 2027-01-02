@@ -6,12 +6,10 @@ public:
     SystemCallback() = default;
     ~SystemCallback() override = default;
 
-    void Run(RE::IMessageBoxCallback::Message a_message) override
+    void operator()(std::uint8_t a_buttonIdx) override
     {
-        const std::int32_t response = static_cast<std::int32_t>(a_message) - 4;
-        const auto system = System::GetSingleton();
-
-        if (response == 0) {
+        if (a_buttonIdx == 0) {
+            const auto system = System::GetSingleton();
             system->RemoveEnchantment(system->GetCurrentEntry());
         }
     }
@@ -38,9 +36,13 @@ void System::ConstructMessageBox()
                     messageBox->buttonText.push_back(sNoText->GetString());
                 }
 
-                messageBox->unk38 = 10;
-                messageBox->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new SystemCallback() };
-                messageBox->unk4C = 4;
+                // messageBox->unk38 = 10;
+                // messageBox->callback = RE::BSTSmartPointer<RE::IMessageBoxCallback>{ new SystemCallback() };
+                // messageBox->unk4C = 4;
+                // messageBox->QueueMessage();
+                messageBox->warningType = static_cast<RE::WARNING_TYPES>(10);
+                messageBox->callback = RE::make_smart<SystemCallback>();
+                messageBox->buttonPressOffset = 4;
                 messageBox->QueueMessage();
             }
         }
