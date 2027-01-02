@@ -9,7 +9,8 @@
 
 #include "AutoTOML.hpp"
 
-namespace WinAPI = SKSE::WinAPI;
+//namespace WinAPI = SKSE::WinAPI;
+namespace WinAPI = REX::W32;
 namespace logs = SKSE::log;
 namespace stl = SKSE::stl;
 using namespace std::literals;
